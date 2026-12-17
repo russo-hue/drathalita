@@ -348,7 +348,7 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 
 /* Give the current navigation item the same tactile feel as the contact CTA. */
 .nav-desktop { background: transparent; padding: 0; gap: .38rem; }
-.nav-desktop a {
+:is(.nav-desktop a, .contact-menu) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -358,8 +358,7 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
   box-shadow: 0 1px 2px #35482d14;
   transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease, color .2s ease;
 }
-.nav-desktop a:hover,
-.nav-desktop a:focus-visible {
+:is(.nav-desktop a, .contact-menu):is(:hover, :focus-visible) {
   background-color: #eff5df;
   box-shadow: 0 3px 0 #c1d1a7;
   transform: translateY(-2px);
@@ -370,7 +369,7 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
   box-shadow: 0 3px 0 #365840;
   text-decoration: none;
 }
-.nav-desktop a:active {
+:is(.nav-desktop a, .contact-menu):active {
   box-shadow: 0 0 0 transparent;
   transform: translateY(2px);
 }
@@ -794,4 +793,11 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .services .service:hover { translate: 0 -5px; box-shadow: 0 4px 0 var(--service-line), 0 12px 22px #2f503016; }
   .services .service:hover .service-icon, .services .service:focus-within .service-icon { transform: rotate(-8deg) scale(1.08); }
+}
+
+.contact-menu { border-color: #dde5d3; color: var(--ink); padding-inline: .85rem; }
+.contact-menu:hover, .contact-menu:focus-visible { background-color: #d7e8a8; box-shadow: 0 3px 0 #365840; }
+.contact-menu:active { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-menu:is(:hover, :focus-visible, :active) { transform: none; }
 }
