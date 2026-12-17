@@ -825,3 +825,4 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 .training-intro { text-align: center; }
 
 .process .eyebrow { justify-content: center; }
+.process h2 { margin-inline: auto; text-align: center; }
