@@ -34,7 +34,7 @@ npm.cmd ci
 npm.cmd run dev -- --port 4322
 ```
 
-Para ver o carrossel na mesma prévia do site, use $env:TRAINING_PREVIEW = '1' em PowerShell antes do build local. Abra [o carrossel na porta 4321](http://127.0.0.1:4321/drathalita/#formacao). O desenvolvimento mostra formações de exemplo enquanto os registros reais estiverem vazios. A compilação de produção omite esses exemplos.
+O carrossel aparece no Sobre mim. Enquanto os registros reais estiverem vazios, showTrainingExamples exibe cartões identificados como exemplos. Ao cadastrar formações, o carrossel passa a mostrar os registros cadastrados.
 
 | Caminho no repositório | Conteúdo |
 | --- | --- |

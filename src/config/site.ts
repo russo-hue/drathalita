@@ -51,6 +51,7 @@ export const site = {
     share: 'media/compartilhamento.jpg',
   },
   training: [] as Training[],
+  showTrainingExamples: true,
   trainingAutoplayMs: 0,
   testimonials: { enabled: false, items: [] as Testimonial[] },
 };

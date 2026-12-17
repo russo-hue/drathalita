@@ -3,7 +3,7 @@ import { asset, site } from '../config/site';
 import { demoTraining } from '../config/content';
 import Icon from './Icon.astro';
 
-const isDemo = (import.meta.env.DEV || (!process.env.CI && process.env.TRAINING_PREVIEW === '1')) && !site.training.length;
+const isDemo = site.showTrainingExamples && !site.training.length;
 const items = isDemo ? demoTraining : site.training;
 ---
 {items.length > 0 && (
