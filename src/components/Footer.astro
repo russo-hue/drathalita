@@ -1,0 +1,30 @@
+---
+import { asset, contactNumber, nav, site } from '../config/site';
+import { measurement } from '../config/measurement';
+import Brand from './Brand.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <Brand />
+        <p>{site.professional}<br />{site.registration}</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        {nav.filter(item => item.id !== 'inicio').map(({id, label}) => <a href={asset() + '#' + id}>{label}</a>)}
+      </nav>
+      <div class="footer-contact">
+        <span><Icon name="pin" size={17} /> {site.region}</span>
+        <Contact position="rodape" variant="text" label={'WhatsApp ' + contactNumber} />
+        {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer" data-contact="instagram" data-position="rodape"><Icon name="instagram" size={18} /> Instagram</a>}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {site.shortName}</span>
+      <a href={asset('privacidade/')}>Política de privacidade</a>
+      {measurement.enabled && measurement.googleTagManagerId && <button type="button" data-open-consent>Preferências de privacidade</button>}
+    </div>
+  </div>
+</footer>

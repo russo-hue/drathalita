@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Contact from '../components/Contact.astro';
+import { asset, site } from '../config/site';
+import { measurement } from '../config/measurement';
+
+const metricsAvailable = measurement.enabled && /^GTM-[A-Z0-9]+$/.test(measurement.googleTagManagerId);
+---
+<SiteLayout title={'Política de privacidade | ' + site.shortName} description="Como o site de fisioterapia domiciliar trata informações de navegação e de contato." path="privacidade/">
+  <main id="conteudo" tabindex="-1" class="section">
+    <article class="wrap policy">
+      <a class="text-link" href={asset()}>Voltar ao início</a>
+      <h1>Política de privacidade</h1>
+      <p>Este site apresenta o atendimento fisioterapêutico de {site.professional}, {site.registration}, em {site.region}. Ela é o contato para assuntos de privacidade relacionados a este site e ao agendamento.</p>
+      <h2>Navegação no site</h2>
+      <p>O site apresenta informações sobre o atendimento. A hospedagem GitHub Pages pode tratar informações técnicas da conexão, como endereço IP e registros de acesso, para operar e proteger o serviço. <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">Leia a política do GitHub</a>.</p>
+      <h2>Mensagens e agendamento</h2>
+      <p>O botão de contato abre o WhatsApp. Se você enviar uma mensagem, os dados que escolher compartilhar serão usados para responder à sua solicitação, esclarecer dúvidas e organizar a avaliação. Para o primeiro contato, informe apenas o necessário para o agendamento. O WhatsApp trata dados de acordo com sua <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener noreferrer">política de privacidade</a>.</p>
+      {site.instagram && <p>Ao abrir o perfil do Instagram, a navegação passa a seguir também a política de privacidade desse serviço.</p>}
+      <h2>Cookies e medição</h2>
+      {metricsAvailable ? <>
+        <p>Os recursos opcionais de medição de cliques dependem da sua escolha. Quando aceitos, são usados para medir cliques de contato e a origem de campanhas previamente cadastradas. A preferência fica neste navegador e pode ser alterada a qualquer momento.</p>
+        <button class="contact contact-light" type="button" data-open-consent>Rever preferências</button>
+      </> : <p>Esta versão do site não ativa ferramentas de análise ou publicidade e não grava preferências de cookies. Não há formulários para coleta de dados neste site.</p>}
+      <h2>Seus dados e direitos</h2>
+      <p>As informações de contato são mantidas pelo tempo necessário para tratar sua solicitação e cumprir as obrigações aplicáveis. Você pode pedir informações sobre o tratamento, solicitar acesso ou correção e exercer os demais direitos aplicáveis pela LGPD pelo canal abaixo.</p>
+      <Contact position="conteudo" variant="text" label="Canal de privacidade pelo WhatsApp" />
+    </article>
+  </main>
+</SiteLayout>

@@ -1,0 +1,25 @@
+---
+import { asset, site } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { variant: 'hero' | 'about'; }
+const { variant } = Astro.props;
+const isHero = variant === 'hero';
+const photo = site.photos[variant];
+---
+<figure class:list={['portrait', 'portrait-' + variant, photo && 'portrait-photo']}>
+  <div class="portrait-frame">
+    {photo ? (
+      <img class="real-photo" src={asset(photo.src)} alt={photo.alt} width="800" height="960" loading={isHero ? 'eager' : 'lazy'} fetchpriority={isHero ? 'high' : 'auto'} decoding="async" style={{objectPosition: photo.position || 'center', objectFit: photo.fit || 'cover'}} />
+    ) : isHero ? (
+      <img class="care-art" src={asset(site.media.illustration)} srcset={asset(site.media.illustrationMobile) + ' 440w, ' + asset(site.media.illustration) + ' 800w'} sizes="(max-width: 640px) 94vw, 480px" alt="Ilustração de uma sessão de fisioterapia em casa" width="800" height="800" fetchpriority="high" decoding="async" />
+    ) : (
+      <div class="about-art" aria-hidden="true">
+        <div class="about-ring"></div>
+        <img src={asset(site.media.symbol)} alt="" width="116" height="180" loading="lazy" decoding="async" />
+      </div>
+    )}
+  </div>
+  {isHero && <><span class="portrait-spark" aria-hidden="true">✦</span>
+    <figcaption><span class="caption-icon"><Icon name="hand" size={23} /></span><span><strong>{site.shortName}</strong><small>{site.profession} · {site.registration}</small></span></figcaption>
+  </>}
+</figure>

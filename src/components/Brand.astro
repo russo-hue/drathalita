@@ -1,0 +1,7 @@
+---
+import { asset, site } from '../config/site';
+---
+<a class="brand" href={asset() + '#inicio'}>
+  <img src={asset(site.media.symbol)} alt="" width="30" height="46" decoding="async" />
+  <span><strong>{site.shortName}</strong><small>{site.profession}</small></span>
+</a>

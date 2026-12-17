@@ -1,0 +1,10 @@
+---
+import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bone, Brain, CalendarDays, Check, ChevronDown, ClipboardList, Footprints, GraduationCap, HandHeart, HeartPulse, House, Instagram, MapPin, Menu, MessageCircle, Plus, X } from 'lucide-astro';
+
+const icons = { movement: Activity, down: ArrowDown, left: ArrowLeft, right: ArrowRight, external: ArrowUpRight, bone: Bone, brain: Brain, calendar: CalendarDays, check: Check, chevron: ChevronDown, clipboard: ClipboardList, foot: Footprints, education: GraduationCap, hand: HandHeart, heart: HeartPulse, home: House, instagram: Instagram, pin: MapPin, menu: Menu, message: MessageCircle, plus: Plus, close: X };
+
+interface Props { name: keyof typeof icons; size?: number; }
+const { name, size = 22 } = Astro.props;
+const Glyph = icons[name];
+---
+<Glyph size={size} strokeWidth={1.65} aria-hidden="true" focusable="false" />

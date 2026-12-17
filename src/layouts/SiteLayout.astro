@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { asset, canonical, seo, site, whatsappUrl } from '../config/site';
+import { measurement } from '../config/measurement';
+
+interface Props { title?: string; description?: string; path?: string; }
+const { title = seo.title, description = seo.description, path = '' } = Astro.props;
+const url = canonical(path);
+const metricsAvailable = measurement.enabled && /^GTM-[A-Z0-9]+$/.test(measurement.googleTagManagerId);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': canonical() + '#profissional', name: site.professional, jobTitle: site.profession, identifier: site.registration, url: canonical(), ...(site.instagram && { sameAs: [site.instagram] }) },
+    { '@type': 'Service', name: 'Fisioterapia domiciliar', serviceType: 'Atendimento fisioterapêutico domiciliar', description: seo.description, url: canonical(), provider: { '@id': canonical() + '#profissional' }, areaServed: [{ '@type': 'City', name: 'Guarulhos' }, ...site.additionalAreas], availableChannel: { '@type': 'ServiceChannel', serviceUrl: whatsappUrl.split('?')[0] } },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7ef" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href={asset(site.media.favicon)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={canonical(site.media.share)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {measurement.searchConsoleVerification && <meta name="google-site-verification" content={measurement.searchConsoleVerification} />}
+    {!path && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <slot />
+    <Footer />
+    {metricsAvailable && <dialog class="preferences" aria-labelledby="privacidade-titulo" data-consent={JSON.stringify({ id: measurement.googleTagManagerId, version: measurement.consentVersion, campaigns: measurement.campaigns })}>
+      <h2 id="privacidade-titulo">Preferências de privacidade</h2>
+      <p>Com sua permissão, medimos cliques nos links de contato para entender como o site é usado. O atendimento funciona com qualquer escolha.</p>
+      <a href={asset('privacidade/')}>Leia a política de privacidade</a>
+      <div class="preferences-actions">
+        <button type="button" class="contact contact-light" data-consent-choice="denied">Recusar medição</button>
+        <button type="button" class="contact contact-button" data-consent-choice="granted">Aceitar medição</button>
+      </div>
+    </dialog>}
+    <script>
+      import '../scripts/interactions';
+      import '../scripts/measurement';
+    </script>
+  </body>
+</html>

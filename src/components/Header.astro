@@ -1,0 +1,22 @@
+---
+import { asset, nav } from '../config/site';
+import Brand from './Brand.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+---
+<header class="header" data-header>
+  <div class="wrap header-inner">
+    <Brand />
+    <nav aria-label="Navegação principal" class="nav-desktop">
+      {nav.map(({id, label}) => <a href={asset() + '#' + id}>{label}</a>)}
+    </nav>
+    <div class="header-cta"><Contact position="cabecalho" variant="branded" label="Agendar" /></div>
+    <details class="menu-mobile" data-menu>
+      <summary aria-label="Menu de navegação"><span class="menu-open"><Icon name="menu" /></span><span class="menu-close"><Icon name="close" /></span></summary>
+      <nav aria-label="Navegação para celular">
+        {nav.map(({id, label}) => <a href={asset() + '#' + id}>{label}</a>)}
+        <Contact position="cabecalho" />
+      </nav>
+    </details>
+  </div>
+</header>
