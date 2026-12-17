@@ -44,17 +44,17 @@ export const steps = [
 ] as const;
 
 export const faqs = [
-  ['Como funciona a fisioterapia domiciliar?', 'A sessão é presencial e acontece na casa do paciente, com horário marcado. As orientações e os exercícios são adaptados após avaliação.'],
-  ['Quais regiões são atendidas?', 'O atendimento é em ' + site.region + '. ' + (site.additionalAreas.length ? 'Áreas confirmadas: ' + site.additionalAreas.join(', ') + '. ' : '') + 'Confirme pelo WhatsApp se há disponibilidade no seu bairro.'],
-  ['Preciso de encaminhamento médico?', site.referral || 'Converse comigo antes de agendar. Se já tiver orientações da equipe de saúde, você pode levá-las à avaliação.'],
-  ['Como funciona a primeira avaliação?', 'Conversamos sobre a rotina e os objetivos do paciente e avaliamos os movimentos relevantes para definir os próximos passos.'],
-  ['Quanto tempo dura uma sessão?', site.duration || 'Consulte a duração prevista pelo WhatsApp ao agendar.'],
-  ['Quantas sessões serão necessárias?', 'A frequência e o número de sessões são definidos de acordo com a avaliação, os objetivos e a evolução do paciente.'],
-  ['Preciso ter equipamentos em casa?', 'Na avaliação, combinamos quais recursos fazem sentido para o seu plano e o que pode ser adaptado ao seu espaço.'],
-  ['O atendimento pode ser realizado para idosos?', 'Sim. O atendimento a pessoas idosas é individualizado e pode incluir trabalho de força, equilíbrio e mobilidade, de acordo com a avaliação.'],
-  ['Há atendimento para pacientes com sequelas de AVC?', 'Sim. A avaliação orienta o plano fisioterapêutico de acordo com as limitações funcionais, os objetivos e as orientações da equipe de saúde.'],
-  ['Como consultar valores e disponibilidade?', site.prices || 'Me chame pelo WhatsApp para consultar os valores e os horários disponíveis na sua região.'],
-  ['Como posso agendar?', 'Use o botão de WhatsApp para conversar comigo e combinar sua avaliação domiciliar.'],
+  ['Como funciona a fisioterapia domiciliar?', 'Eu vou até a sua casa no horário que combinarmos. Primeiro, quero entender como é a sua rotina e o que tem sido mais difícil para você. Depois da avaliação, vamos escolher exercícios e orientações que façam sentido para o seu espaço e para o seu momento.'],
+  ['Quais regiões são atendidas?', 'Atendo em ' + site.region + '. ' + (site.additionalAreas.length ? 'Áreas confirmadas: ' + site.additionalAreas.join(', ') + '. ' : '') + 'Se estiver em dúvida sobre seu bairro, pode me mandar uma mensagem. Eu verifico a disponibilidade para você antes de combinarmos a visita.'],
+  ['Preciso de encaminhamento médico?', site.referral || 'Se você estiver em dúvida sobre o que precisa levar, me conte um pouco sobre o que motivou a procura pela fisioterapia. Posso esclarecer isso antes de marcarmos. Se já tiver recebido orientações da sua equipe de saúde, pode trazê-las no dia da avaliação.'],
+  ['Como funciona a primeira avaliação?', 'A primeira visita começa com uma conversa. Você pode me contar, do seu jeito, o que tem sido difícil na rotina e o que gostaria de voltar a fazer com mais segurança. Depois, vamos avaliar alguns movimentos com calma e conversar sobre os próximos passos.'],
+  ['Quanto tempo dura uma sessão?', site.duration || 'Na hora de marcar, posso te dizer quanto tempo reservar para a visita. Assim, você consegue se organizar com calma. Se algum familiar quiser acompanhar, também pode se programar.'],
+  ['Quantas sessões serão necessárias?', 'É natural querer saber quanto tempo o acompanhamento pode levar. Depois da avaliação, conversamos sobre uma frequência inicial que faça sentido para você. Ao longo das visitas, podemos ajustar o plano conforme suas necessidades e sua evolução.'],
+  ['Preciso ter equipamentos em casa?', 'Pode ficar à vontade para me contar o que você já tem em casa. Na avaliação, olhamos juntos para o seu espaço e vemos o que dá para adaptar. Se algum recurso for útil para o seu plano, eu explico para que ele serviria.'],
+  ['O atendimento pode ser realizado para idosos?', 'Sim. A visita é pensada de acordo com o ritmo e as necessidades de cada pessoa. Podemos conversar sobre o que mais importa na rotina, como levantar de uma cadeira ou se movimentar pela casa, e definir juntos as prioridades do atendimento.'],
+  ['Há atendimento para pacientes com sequelas de AVC?', 'Sim. Se você ou alguém da sua família está se recuperando de um AVC, a primeira visita é um momento para conversar sobre as mudanças na rotina e as atividades que ficaram mais difíceis. A partir da avaliação, podemos combinar os próximos passos, levando em conta os objetivos da pessoa e as orientações da equipe de saúde.'],
+  ['Como consultar valores e disponibilidade?', site.prices || 'Pode me chamar pelo WhatsApp, mesmo que ainda esteja só pesquisando. Eu te explico os valores e os horários disponíveis na sua região, e você pode decidir com calma se quer marcar.'],
+  ['Como posso agendar?', 'É só me mandar um oi pelo WhatsApp. Você pode começar dizendo em qual bairro mora ou perguntando sobre a primeira visita. A gente conversa e, se quiser marcar, combinamos um horário que funcione para você.'],
 ];
 
 export const demoTraining: Training[] = [
@@ -95,7 +95,7 @@ export const pageCopy = {
   "faq": {
     "label": "Dúvidas frequentes",
     "title": "Antes da sua primeira sessão.",
-    "description": "Se ainda tiver dúvidas sobre a visita ou o agendamento, podemos conversar pelo WhatsApp.",
+    "description": "É natural ter dúvidas antes da primeira visita. Se quiser conversar sobre o atendimento para você ou alguém da sua família, pode me chamar pelo WhatsApp.",
     "cta": "Tire sua dúvida comigo"
   },
   "closing": {
