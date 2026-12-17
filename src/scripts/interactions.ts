@@ -107,6 +107,11 @@ for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')
     });
   }
 
+  slides.forEach((slide, index) => slide.addEventListener('click', event => {
+    if (index === current || !(event.target instanceof Element)) return;
+    if (event.target.closest('a, button, dialog, input, select, textarea, label')) return;
+    goTo(index);
+  }));
   prev.addEventListener('click', () => goTo(intended - 1));
   next.addEventListener('click', () => goTo(intended + 1));
   indicators.forEach((button, i) => button.addEventListener('click', () => goTo(i)));

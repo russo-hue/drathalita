@@ -718,3 +718,5 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 .training-controls [data-prev] svg { rotate: 90deg; }
 .training-controls [data-next] svg { rotate: -90deg; }
 .training-controls .training-dots button { width: 26px; }
+
+.training-track:not(.training-single) .training-item:not(.training-current) { cursor: pointer; }
