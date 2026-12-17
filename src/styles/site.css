@@ -821,3 +821,5 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
   justify-content: center;
   margin-bottom: .25rem;
 }
+
+.training-intro { text-align: center; }
