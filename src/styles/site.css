@@ -754,3 +754,44 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .faq-list details:hover { border-color: #a8bf9c; box-shadow: 0 5px 11px #29482d12; transform: translateY(-2px); }
 }
+
+.services {
+  background: radial-gradient(ellipse at 7% 0%, #e9efd9, transparent 56%),
+    linear-gradient(140deg, #f7f8ed, #fcfaf2 75%);
+}
+.services .section-intro { gap: 1rem 2rem; }
+.services .section-intro h2 {
+  max-width: 26ch;
+  font-size: clamp(2.05rem, 4vw, 3.15rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.services .section-intro > p { max-width: 46ch; }
+.services .services-grid {
+  gap: clamp(12px, 1.45vw, 22px);
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+.services .service {
+  --service-accent: #dfecc8;
+  --service-line: #d3dfc3;
+  padding: clamp(20px, 2.5vw, 32px);
+  background: linear-gradient(143deg, #fffef8 42%, var(--service-accent) 155%);
+  border: 1px solid var(--service-line);
+  border-radius: 23px;
+  box-shadow: 0 3px 0 var(--service-line);
+  transition: translate .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.services .service:nth-child(3n + 2) { --service-accent: #e1efe7; --service-line: #cee1d6; }
+.services .service:nth-child(3n) { --service-accent: #f7ebce; --service-line: #e9dcbb; }
+.services .service-icon { background: var(--service-accent); transition: transform .28s ease; }
+.services .service:target { outline: 2px solid #6e9169; outline-offset: 2px; }
+.services .service h3 { overflow-wrap: break-word; }
+@media (min-width: 790px) {
+  .services .section-intro { grid-template-columns: 1.45fr 1fr; align-items: center; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .services .service:hover { translate: 0 -5px; box-shadow: 0 4px 0 var(--service-line), 0 12px 22px #2f503016; }
+  .services .service:hover .service-icon, .services .service:focus-within .service-icon { transform: rotate(-8deg) scale(1.08); }
+}

@@ -73,9 +73,9 @@ export const pageCopy = {
   },
   "services": {
     "label": "Áreas de atuação",
-    "title": "Fisioterapia para diferentes necessidades.",
-    "description": "O atendimento começa com uma avaliação individual para definir o que é importante trabalhar em cada etapa.",
-    "cta": "Consultar atendimento"
+    "title": "Fisioterapia para o seu momento.",
+    "description": "Na primeira visita, conversamos sobre o que está fazendo falta na sua rotina. A partir da avaliação, decidimos juntos por onde começar.",
+    "cta": "Converse comigo"
   },
   "about": {
     "label": "Sobre mim",
