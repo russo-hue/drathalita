@@ -67,7 +67,7 @@ export const demoTraining: Training[] = [
 export const pageCopy = {
   "recognize": {
     "label": "Quando procurar fisioterapia",
-    "title": "O movimento ficou mais difícil?",
+    "title": "Quando se mover fica difícil",
     "description": "Se você ou alguém da sua família tem enfrentado dificuldades para se mover, uma avaliação pode ajudar a entender quais cuidados fazem sentido para a rotina.",
     "cta": "Converse comigo sobre a avaliação"
   },
@@ -83,24 +83,24 @@ export const pageCopy = {
   },
   "home": {
     "label": "Atendimento domiciliar",
-    "title": "Cuidado",
-    "emphasis": "no conforto da sua casa.",
+    "title": "Fisioterapia",
+    "emphasis": "no conforto de casa",
     "description": "Levo o atendimento fisioterapêutico até você. A sessão acontece em um espaço familiar, com um plano adaptado às suas necessidades e à sua rotina.",
     "cta": "Consulte sua região"
   },
   "steps": {
     "label": "Como funciona",
-    "title": "Da primeira mensagem ao plano de cuidado."
+    "title": "Seu atendimento, passo a passo"
   },
   "faq": {
     "label": "Dúvidas frequentes",
-    "title": "Antes da sua primeira sessão.",
+    "title": "Antes da primeira visita",
     "description": "É natural ter dúvidas antes da primeira visita. Se quiser conversar sobre o atendimento para você ou alguém da sua família, pode me chamar pelo WhatsApp.",
     "cta": "Tire sua dúvida comigo"
   },
   "closing": {
-    "title": "Cada movimento importa.",
-    "emphasis": "Vamos cuidar da sua recuperação?",
+    "title": "Vamos conversar sobre",
+    "emphasis": "seu atendimento?",
     "description": "Entre em contato para conhecer o atendimento fisioterapêutico domiciliar e esclarecer suas dúvidas."
   }
 };
