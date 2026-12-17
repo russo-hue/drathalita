@@ -98,8 +98,10 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
         <div data-reveal><p class="eyebrow">{pageCopy.steps.label}</p><h2 id="como-titulo">{pageCopy.steps.title}</h2></div>
         <ol class="steps">
           {steps.map(({icon, title, text}, index) => <li data-reveal style={{ '--delay': (index * 60) + 'ms' }}>
-            <div class="step-marker"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><Icon name={icon} size={23} /></div>
-            <h3>{title}</h3><p>{text}</p>
+            <div class="step-card">
+              <div class="step-marker"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div class="step-icon"><Icon name={icon} size={25} /></div></div>
+              <h3>{title}</h3><p>{text}</p>
+            </div>
           </li>)}
         </ol>
       </div>
