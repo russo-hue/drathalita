@@ -625,7 +625,7 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 }
 
 .about .training { padding-block: clamp(44px, 6vw, 80px) 0; background: transparent; }
-.training h2 { font-size: clamp(2rem, 3.8vw, 3.65rem); }
+.training h2 { font-size: clamp(1.3rem, 2.15vw, 1.95rem); line-height: 1.15; letter-spacing: -.035em; }
 .training-heading { justify-content: center; }
 .training .training-group { container-type: inline-size; }
 .training .training-track {
