@@ -121,7 +121,7 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
           <p class="eyebrow">{pageCopy.faq.label}</p>
           <h2 id="duvidas-titulo">{pageCopy.faq.title}</h2>
           <p>{pageCopy.faq.description}</p>
-          <Contact position="conteudo" variant="text" label={pageCopy.faq.cta} />
+          <Contact position="conteudo" label={pageCopy.faq.cta} />
         </div>
         <div class="faq-list" data-reveal>
           {faqs.map(([question, answer], index) => <details name="perguntas" open={index === 0}>
