@@ -595,3 +595,31 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
 }
 .aba-section .contact-button:hover { background: #735593; }
 .aba-section .contact-button:active { box-shadow: 0 1px 0 #493460; }
+
+.aba-edge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 10%, 47px);
+  aspect-ratio: 1;
+  border: 2px solid #fffaf8;
+  border-radius: 39% 47% 40% 45%;
+  background: var(--edge-bg);
+  color: var(--edge-ink);
+  box-shadow: 0 5px 12px #5137721a;
+  rotate: var(--edge-angle);
+  transition: transform .24s ease;
+}
+.aba-edge-heart { left: 7%; top: 4%; --edge-bg: #f8d6e5; --edge-ink: #983f67; --edge-angle: -14deg; }
+.aba-edge-listen { left: 17%; bottom: 1%; --edge-bg: #dfeeff; --edge-ink: #3a618d; --edge-angle: 11deg; }
+.aba-edge-sparkles { right: 6%; bottom: 7%; --edge-bg: #fbe7b9; --edge-ink: #805608; --edge-angle: 13deg; }
+.aba-spark-first { left: 22%; top: 7%; }
+.aba-spark-last { right: 18%; bottom: 14%; }
+@media (min-width: 790px) {
+  .aba-edge-heart { left: -1%; top: 8%; }
+  .aba-edge-listen { left: 8%; bottom: -3%; }
+  .aba-edge-sparkles { right: -1%; bottom: 16%; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aba-edge:hover { transform: translateY(-5px) scale(1.12); }
+}
