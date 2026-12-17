@@ -24,18 +24,16 @@ const groups = [
           <div class="training-group" data-carousel data-autoplay={site.trainingAutoplayMs}>
             <div class="training-heading">
               <h3 id={'training-' + key}>{title}</h3>
-              {items.length > 1 && <div class="training-buttons" data-controls hidden>
-                {site.trainingAutoplayMs > 0 && <button class="rotation" type="button" data-rotation>Reproduzir</button>}
-                <button type="button" data-prev aria-label="Formação anterior"><Icon name="left" /></button>
-                <button type="button" data-next aria-label="Próxima formação"><Icon name="right" /></button>
-              </div>}
+
             </div>
-            <ul class="training-track" tabindex={items.length > 1 ? '0' : undefined} aria-labelledby={'training-' + key} data-track>
+            <ul class:list={['training-track', items.length === 1 && 'training-single']} tabindex={items.length > 1 ? '0' : undefined} aria-labelledby={'training-' + key} data-track>
               {items.map((entry, index) => {
                 const dialogId = 'certificado-' + key + '-' + index;
                 return (
                   <li class="training-item">
+                    <div class="training-medal">
                     {entry.logo ? <img src={asset(entry.logo)} alt="" width="52" height="52" loading="lazy" /> : <Icon name="education" size={30} />}
+                    </div>
                     <p class="eyebrow">{entry.category}</p>
                     <h4>{entry.title}</h4>
                     <p>{entry.institution}{entry.year ? ' · ' + entry.year : ''}{entry.hours ? ' · ' + entry.hours + ' h' : ''}</p>
@@ -52,8 +50,13 @@ const groups = [
                 );
               })}
             </ul>
-            {items.length > 1 && <div class="training-dots" data-dots hidden>
+            {items.length > 1 && <div class="training-controls" data-controls hidden>
+              <button type="button" data-prev aria-label="Formação anterior"><Icon name="chevron" size={19} /></button>
+              <div class="training-dots" data-dots hidden>
               {items.map((_, i) => <button type="button" data-slide={i} aria-label={'Ir para formação ' + (i + 1)} aria-current={i === 0 ? 'true' : undefined}><span></span></button>)}
+              </div>
+              <button type="button" data-next aria-label="Próxima formação"><Icon name="chevron" size={19} /></button>
+              {site.trainingAutoplayMs > 0 && <button class="rotation" type="button" data-rotation>Reproduzir</button>}
             </div>}
           </div>
         );

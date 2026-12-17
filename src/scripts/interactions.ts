@@ -81,6 +81,7 @@ for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')
 
   function updateControls(index: number) {
     current = index;
+    slides.forEach((slide, i) => slide.classList.toggle('training-current', i === index));
     prev!.disabled = index === 0;
     next!.disabled = index === slides.length - 1;
     indicators.forEach((button, i) => {
@@ -157,6 +158,7 @@ for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')
 
   controls.hidden = false;
   dots.hidden = false;
+  if (slides.length > 2) track.scrollLeft = slides[1].offsetLeft - slides[0].offsetLeft;
   updateFromScroll();
 }
 

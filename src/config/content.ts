@@ -58,6 +58,7 @@ export const faqs = [
 ];
 
 export const demoTraining: Training[] = [
+  { title: 'Exemplo de formação inicial', institution: 'Instituição de exemplo', category: 'Formação acadêmica', group: 'academic' },
   { title: 'Exemplo de graduação', institution: 'Instituição de exemplo', category: 'Graduação', group: 'academic', year: 2020, description: 'Registro fictício para testar a apresentação. Visível apenas na prévia de desenvolvimento.' },
   { title: 'Exemplo de pós-graduação', institution: 'Instituição de exemplo', category: 'Pós-graduação', group: 'academic', year: 2023 },
   { title: 'Exemplo de aperfeiçoamento', institution: 'Instituição de exemplo', category: 'Curso complementar', group: 'continuing', hours: 40 },
