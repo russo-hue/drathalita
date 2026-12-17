@@ -1,15 +1,17 @@
 ---
-import { whatsappUrl } from '../config/site';
+import { site, whatsappUrl } from '../config/site';
 import Icon from './Icon.astro';
 
 interface Props {
   position: 'cabecalho' | 'hero' | 'conteudo' | 'fechamento' | 'rodape' | 'fixo';
   variant?: 'button' | 'light' | 'text' | 'branded' | 'float';
   label?: string;
+  message?: string;
 }
-const { position, variant = 'button', label = 'Agendar avaliação' } = Astro.props;
+const { position, variant = 'button', label = 'Agendar avaliação', message } = Astro.props;
+const href = message ? 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(message) : whatsappUrl;
 ---
-<a href={whatsappUrl} class:list={['contact', 'contact-' + variant]} data-suppressed={variant === 'float' ? true : undefined} data-contact="whatsapp" data-position={position} target="_blank" rel="noopener noreferrer" aria-label={variant === 'float' ? label : undefined}>
+<a href={href} class:list={['contact', 'contact-' + variant]} data-suppressed={variant === 'float' ? true : undefined} data-contact="whatsapp" data-position={position} target="_blank" rel="noopener noreferrer" aria-label={variant === 'float' ? label : undefined}>
   <Icon name={variant === 'text' ? 'external' : 'message'} size={variant === 'float' ? 23 : 19} />
   <span class:list={[variant === 'float' && 'float-label']}>{label}</span>
 </a>
