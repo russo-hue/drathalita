@@ -16,10 +16,10 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow hero-location"><Icon name="pin" size={17} /> {hero.label}</p>
-          <h1 id="hero-title">{hero.title} <em>{hero.emphasis}</em></h1>
+          <h1 id="hero-title"><span>{hero.title}</span> <em>{hero.emphasis}</em></h1>
           <p class="hero-description">{hero.description}</p>
           <div class="hero-actions">
-            <Contact position="hero" label="Agende sua avaliação pelo WhatsApp" />
+            <Contact position="hero" label="Agende sua avaliação pelo WhatsApp" compactLabel="Agende pelo WhatsApp" />
             <a class="text-link" href="#sobre">Conheça meu trabalho <Icon name="down" size={17} /></a>
           </div>
         </div>
@@ -135,7 +135,7 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
 
     <section class="closing" id="contato" aria-labelledby="contato-titulo">
       <div class="wrap closing-content" data-reveal>
-        <h2 id="contato-titulo">{pageCopy.closing.title}<br /><em>{pageCopy.closing.emphasis}</em></h2>
+        <h2 id="contato-titulo">{pageCopy.closing.title} <br /><em>{pageCopy.closing.emphasis}</em></h2>
         <p>{pageCopy.closing.description}</p>
         <Contact position="fechamento" variant="light" label="Conversar comigo" />
       </div>

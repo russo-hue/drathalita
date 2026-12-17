@@ -6,12 +6,14 @@ interface Props {
   position: 'cabecalho' | 'hero' | 'conteudo' | 'fechamento' | 'rodape' | 'fixo';
   variant?: 'button' | 'light' | 'text' | 'branded' | 'menu' | 'float';
   label?: string;
+  compactLabel?: string;
   message?: string;
 }
-const { position, variant = 'button', label = 'Agendar avaliação', message } = Astro.props;
+const { position, variant = 'button', label = 'Agendar avaliação', compactLabel, message } = Astro.props;
 const href = message ? 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(message) : whatsappUrl;
 ---
 <a href={href} class:list={['contact', 'contact-' + variant]} data-suppressed={variant === 'float' ? true : undefined} data-contact="whatsapp" data-position={position} target="_blank" rel="noopener noreferrer" aria-label={variant === 'float' ? label : undefined}>
   <Icon name={variant === 'text' ? 'external' : 'message'} size={variant === 'float' ? 23 : 19} />
-  <span class:list={[variant === 'float' && 'float-label']}>{label}</span>
+  <span class:list={[variant === 'float' && 'float-label', compactLabel && 'contact-full-label']}>{label}</span>
+  {compactLabel && <span class="contact-compact-label">{compactLabel}</span>}
 </a>
