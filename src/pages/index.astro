@@ -36,7 +36,7 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
           <p class="eyebrow">{pageCopy.recognize.label}</p>
           <h2 id="identificacao-titulo">{pageCopy.recognize.title}</h2>
           <p>{pageCopy.recognize.description}</p>
-          <Contact position="conteudo" variant="text" label={pageCopy.recognize.cta} />
+          <Contact position="conteudo" variant="menu" label={pageCopy.recognize.cta} />
         </div>
         <ul class="recognize-list">
           {situations.map(([title, text], i) => <li data-reveal style={{ '--delay': (i * 55) + 'ms' }}><span class="bullet-leaf" aria-hidden="true"></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
@@ -121,7 +121,7 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
           <p class="eyebrow">{pageCopy.faq.label}</p>
           <h2 id="duvidas-titulo">{pageCopy.faq.title}</h2>
           <p>{pageCopy.faq.description}</p>
-          <Contact position="conteudo" label={pageCopy.faq.cta} />
+          <Contact position="conteudo" variant="menu" label={pageCopy.faq.cta} />
         </div>
         <div class="faq-list" data-reveal>
           {faqs.map(([question, answer], index) => <details name="perguntas" open={index === 0}>
