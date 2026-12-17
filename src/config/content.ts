@@ -16,12 +16,12 @@ export const situations = [
 ];
 
 export const services = [
-  { icon: 'bone', title: 'Fisioterapia traumato-ortopédica', description: 'Cuidado de lesões musculares e articulares e de limitações ligadas a condições ortopédicas.' },
-  { icon: 'brain', title: 'Fisioterapia neurofuncional', description: 'Acompanhamento de alterações neurológicas, incluindo sequelas de AVC, com foco na mobilidade, no equilíbrio e na coordenação.' },
-  { icon: 'heart', title: 'Fisioterapia para idosos', description: 'Atendimento voltado à força, ao equilíbrio e à mobilidade da pessoa idosa, com orientações para reduzir o risco de quedas.' },
-  { icon: 'movement', title: 'Reabilitação funcional', description: 'Exercícios e orientações voltados às atividades que fazem parte da rotina de cada pessoa.' },
-  { icon: 'clipboard', title: 'Recuperação pós-cirúrgica', description: 'Acompanhamento da recuperação de movimento, força e função, respeitando as orientações da equipe assistente.' },
-  { icon: 'hand', title: 'Tratamento da dor', description: 'Avaliação das limitações e estratégias fisioterapêuticas para lidar com a dor durante os movimentos.' },
+  { icon: 'bone', tag: 'Traumato-ortopédica', title: 'Fisioterapia traumato-ortopédica', description: 'Cuidado de lesões musculares e articulares e de limitações ligadas a condições ortopédicas.' },
+  { icon: 'brain', tag: 'Neurofuncional', title: 'Fisioterapia neurofuncional', description: 'Acompanhamento de alterações neurológicas, incluindo sequelas de AVC, com foco na mobilidade, no equilíbrio e na coordenação.' },
+  { icon: 'heart', tag: 'Fisioterapia para idosos', title: 'Fisioterapia para idosos', description: 'Atendimento voltado à força, ao equilíbrio e à mobilidade da pessoa idosa, com orientações para reduzir o risco de quedas.' },
+  { icon: 'movement', tag: 'Reabilitação funcional', title: 'Reabilitação funcional', description: 'Exercícios e orientações voltados às atividades que fazem parte da rotina de cada pessoa.' },
+  { icon: 'clipboard', tag: 'Pós-cirúrgica', title: 'Recuperação pós-cirúrgica', description: 'Acompanhamento da recuperação de movimento, força e função, respeitando as orientações da equipe assistente.' },
+  { icon: 'hand', tag: 'Tratamento da dor', title: 'Tratamento da dor', description: 'Avaliação das limitações e estratégias fisioterapêuticas para lidar com a dor durante os movimentos.' },
 ] as const;
 
 export const about = [

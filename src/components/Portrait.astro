@@ -1,6 +1,7 @@
 ---
 import { asset, site } from '../config/site';
 import Icon from './Icon.astro';
+import { services } from '../config/content';
 interface Props { variant: 'hero' | 'about'; }
 const { variant } = Astro.props;
 const isHero = variant === 'hero';
@@ -21,5 +22,8 @@ const photo = site.photos[variant];
   </div>
   {isHero && <><span class="portrait-spark" aria-hidden="true">✦</span>
     <figcaption><span class="caption-icon"><Icon name="hand" size={23} /></span><span><strong>{site.shortName}</strong><small>{site.profession} · {site.registration}</small></span></figcaption>
+    <ul class="portrait-tags" aria-label="Áreas de atuação">
+      {services.map(({icon, tag, title}) => <li><a href={'#area-' + icon} aria-label={title}><Icon name={icon} size={15} />{tag}</a></li>)}
+    </ul>
   </>}
 </figure>

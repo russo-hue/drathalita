@@ -51,7 +51,7 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
         </div>
         <div class="services-grid">
           {services.map(({ icon, title, description }, index) => (
-            <article class="service" data-reveal style={{ '--delay': ((index % 3) * 75) + 'ms' }}>
+            <article class="service" id={'area-' + icon} tabindex="-1" data-reveal style={{ '--delay': ((index % 3) * 75) + 'ms' }}>
               <span class="service-icon"><Icon name={icon} size={25} /></span>
               <h3>{title}</h3><p>{description}</p>
               <Contact position="conteudo" variant="text" label={pageCopy.services.cta} />
