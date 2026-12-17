@@ -34,7 +34,7 @@ npm.cmd ci
 npm.cmd run dev -- --port 4322
 ```
 
-Abra [o carrossel no ambiente de desenvolvimento](http://127.0.0.1:4322/#formacao). O desenvolvimento mostra formações de exemplo enquanto os registros reais estiverem vazios. A compilação de produção omite esses exemplos.
+Para ver o carrossel na mesma prévia do site, use $env:TRAINING_PREVIEW = '1' em PowerShell antes do build local. Abra [o carrossel na porta 4321](http://127.0.0.1:4321/drathalita/#formacao). O desenvolvimento mostra formações de exemplo enquanto os registros reais estiverem vazios. A compilação de produção omite esses exemplos.
 
 | Caminho no repositório | Conteúdo |
 | --- | --- |
@@ -56,7 +56,7 @@ Abra [o carrossel no ambiente de desenvolvimento](http://127.0.0.1:4322/#formaca
 
 ### Formações e certificados
 
-Acrescente cada registro confirmado ao array `site.training`. Os campos obrigatórios são `title`, `institution`, `category` e `group`. Use `academic` para graduação, pós-graduação ou formação acadêmica e `continuing` para cursos complementares. São opcionais `year`, `hours`, `description`, `logo` e `certificate`.
+Acrescente cada registro confirmado ao array `site.training`. Os campos obrigatórios são `title`, `institution`, `category` e `group`. Use `academic` para formação acadêmica e `continuing` para cursos complementares. Todos aparecem no mesmo carrossel na ordem cadastrada. São opcionais `year`, `hours`, `description`, `logo` e `certificate`.
 
 Se houver autorização, coloque logotipos em `public/media/instituicoes/` e imagens de certificados em `public/media/certificados/`. Cadastre o caminho relativo a `public/`. Confira a legibilidade, apague dados pessoais desnecessários de forma permanente e revise os metadados antes de adicionar os arquivos ao Git. O link de certificado abre a imagem ampliada e também funciona como link comum sem JavaScript. O carrossel usa setas, indicadores, teclado e rolagem horizontal por toque. `trainingAutoplayMs` fica em `0`. Um intervalo a partir de `4000` oferece reprodução manual com botão de pausa. Com movimento reduzido, a reprodução fica indisponível.
 
