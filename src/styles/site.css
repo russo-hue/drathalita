@@ -765,7 +765,7 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
   line-height: 1.08;
   text-wrap: balance;
 }
-.services .section-intro > p { max-width: 46ch; }
+.services .section-intro > p:not(.eyebrow) { max-width: 46ch; }
 .services .services-grid {
   gap: clamp(12px, 1.45vw, 22px);
   overflow: visible;
