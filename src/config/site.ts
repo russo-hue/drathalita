@@ -47,7 +47,7 @@ export const site = {
     symbol: 'media/simbolo.webp',
     illustration: 'media/ilustracao-atendimento.webp',
     illustrationMobile: 'media/ilustracao-atendimento-mobile.webp',
-    favicon: 'media/favicon.png',
+    favicon: 'media/marca-thalita.png',
     share: 'media/compartilhamento.jpg',
   },
   training: [] as Training[],
