@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Contact from '../components/Contact.astro';
 import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
+import Aba from '../components/Aba.astro';
 import Training from '../components/Training.astro';
 import { site } from '../config/site';
 import { about, faqs, hero, homeBenefits, pageCopy, services, situations, steps } from '../config/content';
@@ -106,6 +107,8 @@ const testimonials = site.testimonials.enabled ? site.testimonials.items.filter(
         </ol>
       </div>
     </section>
+
+    <Aba />
 
     {testimonials.length > 0 && <section class="section testimonials" aria-labelledby="depoimentos-titulo">
       <div class="wrap"><h2 id="depoimentos-titulo">Depoimentos</h2>

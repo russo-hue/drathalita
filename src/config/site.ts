@@ -67,6 +67,7 @@ export const nav = [
   { id: 'sobre', label: 'Sobre mim' },
   { id: 'domiciliar', label: 'Atendimento domiciliar' },
   { id: 'como-funciona', label: 'Como funciona' },
+  { id: 'metodo-aba', label: 'Método ABA' },
   { id: 'duvidas', label: 'Dúvidas frequentes' },
 ];
 
