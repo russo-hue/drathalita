@@ -1,4 +1,5 @@
 ---
+import { Smile, Sun } from 'lucide-astro';
 import Icon from './Icon.astro';
 ---
 <section class="section aba-section" id="metodo-aba" aria-labelledby="aba-titulo">
@@ -15,6 +16,11 @@ import Icon from './Icon.astro';
       <span class="aba-spark aba-spark-first">✦</span>
       <span class="aba-spark aba-spark-last">✧</span>
       <span class="aba-ribbon">∞</span>
+      <div class="aba-emblem aba-emblem-care"><Icon name="hand" size={32} /></div>
+      <div class="aba-emblem aba-emblem-joy"><Smile size={28} strokeWidth={1.75} /></div>
+      <div class="aba-emblem aba-emblem-sun"><Sun size={23} strokeWidth={1.7} /></div>
+      <span class="aba-dot aba-dot-first"></span>
+      <span class="aba-dot aba-dot-last"></span>
     </div>
   </div>
 </section>

@@ -564,3 +564,25 @@ h1 em, h2 em { font-style: normal; font-weight: inherit; }
   .nav-desktop { gap: .27rem; }
   .nav-desktop a { padding-inline: .45rem; font-size: .76rem; }
 }
+
+.aba-emblem {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: clamp(44px, 13%, 65px);
+  aspect-ratio: 1;
+  border: 3px solid #fffaf8;
+  border-radius: 22px 20px 22px 16px;
+  box-shadow: 0 7px 18px #4c306c21;
+  transform: rotate(var(--badge-angle));
+  transition: transform .32s cubic-bezier(.2,.8,.23,1.3);
+}
+.aba-emblem-care { left: 7%; bottom: 16%; background: #d9efe1; color: #2d6950; --badge-angle: -12deg; }
+.aba-emblem-joy { right: 7%; top: 28%; background: #ffe5b0; color: #785110; --badge-angle: 12deg; }
+.aba-emblem-sun { top: 14%; left: 27%; background: #ffe4ed; color: #9b4169; --badge-angle: -8deg; }
+.aba-dot { position: absolute; width: 8px; aspect-ratio: 1; border-radius: 50%; background: #a979c8; }
+.aba-dot-first { left: 14%; top: 43%; background: #e891aa; }
+.aba-dot-last { right: 23%; bottom: 10%; background: #78b3d8; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aba-emblem:hover { transform: translateY(-6px) rotate(0) scale(1.08); }
+}
